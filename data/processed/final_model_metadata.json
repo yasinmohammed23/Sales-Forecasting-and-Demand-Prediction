@@ -1,0 +1,51 @@
+{
+  "model_name": "XGBoost (Tuned)",
+  "model_kind": "sk",
+  "target": "Total_Sales",
+  "features": [
+    "Year",
+    "Month",
+    "Quarter",
+    "DayOfWeek",
+    "DayOfYear",
+    "IsWeekend",
+    "Month_Sin",
+    "Month_Cos",
+    "DayOfWeek_Sin",
+    "DayOfWeek_Cos",
+    "Open_Stores",
+    "Open_Promo_Stores",
+    "Promo_Coverage",
+    "Lag_1",
+    "Lag_7",
+    "Lag_14",
+    "Lag_30",
+    "Rolling_Mean_7",
+    "Rolling_Mean_30",
+    "Rolling_Std_7"
+  ],
+  "hyperparameters": {
+    "params": "{'subsample': 0.85, 'reg_lambda': 5.0, 'n_estimators': 600, 'min_child_weight': 5, 'max_depth': 6, 'learning_rate': 0.02, 'colsample_bytree': 0.8}"
+  },
+  "selection_rule": "lowest complexity among models within 2% of best validation RMSE",
+  "task": "day-ahead (one-step-ahead) forecast of total daily sales",
+  "trained_through": "2015-07-31",
+  "split": {
+    "train_end": "2015-04-02",
+    "val_end": "2015-06-01",
+    "test_end": "2015-07-31"
+  },
+  "validation_metrics": {
+    "MAE": 337757.57838541665,
+    "RMSE": 487415.38266808033,
+    "MAPE (%)": 12.083617056534202,
+    "R2": 0.9814342873935092
+  },
+  "test_metrics": {
+    "MAE": 301728.54401041666,
+    "RMSE": 472129.64807923645,
+    "MAPE (%)": 5.633690297388693,
+    "WAPE (%)": 4.437811268075084,
+    "R2": 0.9756881730219296
+  }
+}
