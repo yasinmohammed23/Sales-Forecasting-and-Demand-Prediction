@@ -1,0 +1,27 @@
+{
+  "model_trained_through": "2015-06-01",
+  "replay_start": "2015-06-02",
+  "replay_end": "2015-07-31",
+  "baseline_val_wape_pct": 5.39,
+  "checks": 7,
+  "performance_alerts": 0,
+  "drift_alerts": 0,
+  "drift_scan": {
+    "windows": 57,
+    "flagged": 9,
+    "first_flag": {
+      "from": "2014-06-25",
+      "to": "2014-09-22",
+      "flags": {
+        "Open_Stores (mean on trading days)": "-12.3%"
+      }
+    },
+    "last_flag": {
+      "from": "2014-10-23",
+      "to": "2015-01-20",
+      "flags": {
+        "Open_Stores (mean on trading days)": "-10.0%"
+      }
+    }
+  }
+}
