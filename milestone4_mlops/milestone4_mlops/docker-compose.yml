@@ -1,0 +1,42 @@
+# docker compose up --build
+#   API        http://localhost:8000/docs
+#   Dashboard  http://localhost:8501
+#   MLflow UI  http://localhost:5000
+# Before the first start run (once, on your machine or in the container):  python -m src.train
+x-app: &app
+  build: .
+  environment:
+    - MLFLOW_TRACKING_URI=sqlite:////app/mlflow.db
+    - API_KEY=${API_KEY:-}
+    - ALERT_WEBHOOK_URL=${ALERT_WEBHOOK_URL:-}
+  volumes:
+    - ./data:/app/data
+    - ./models:/app/models
+    - ./reports:/app/reports
+    - ./mlflow.db:/app/mlflow.db
+    - ./mlruns:/app/mlruns
+
+services:
+  api:
+    <<: *app
+    ports: ["8000:8000"]
+
+  dashboard:
+    <<: *app
+    command: streamlit run app/dashboard.py --server.port 8501 --server.address 0.0.0.0
+    environment:
+      - API_URL=http://api:8000
+      - API_KEY=${API_KEY:-}
+    ports: ["8501:8501"]
+    depends_on: [api]
+
+  mlflow:
+    <<: *app
+    command: mlflow server --backend-store-uri sqlite:////app/mlflow.db --host 0.0.0.0 --port 5000
+    ports: ["5000:5000"]
+
+  # daily: monitoring (+alerts) then retraining if a trigger fires
+  scheduler:
+    <<: *app
+    command: sh -c "while true; do python -m src.monitoring; python -m src.retrain; sleep 86400; done"
+    depends_on: [api]
