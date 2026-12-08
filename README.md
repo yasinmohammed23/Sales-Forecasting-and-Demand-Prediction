@@ -82,9 +82,9 @@ https://github.com/yasinmohammed23/Sales-Forecasting-and-Demand-Prediction
 
 ## Team
 
-* Jan Micheal Bekhit Abdelsayed — model development and MLOps
-* Youssef Wael Mohamed — advanced analysis, feature engineering, documentation and presentation
-* Yassin Mohamed Gaber — data collection, cleaning and EDA
+* Jan Micheal Bekhit Abdelsayed —  MLOps , Documentation & Presentation
+* Youssef Wael Mohamed — data collection, cleaning and EDA , advanced analysis, feature engineering, Documentation & Presentation
+* Yassin Mohamed Gaber — model development , Documentation & Presentation
 
 ## Submission notes
 
